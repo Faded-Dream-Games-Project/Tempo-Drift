@@ -291,15 +291,19 @@ static void update_nonstop_run(td_app *app, double dt) {
     }
     if (ns->state == TD_NS_DEAD) {
         bool improved = td_settings_record_nonstop(&app->settings, ns->score);
-        ns->state = TD_NS_DEAD; // record once per run (idempotent anyway)
         if (improved) td_settings_save(&app->settings);
         if (IsKeyPressed(KEY_R)) {
-            td_track t = ns->track;
+            // reload the track from disk: td_nonstop_free unloads the stream
+            char track_path[1024];
+            snprintf(track_path, sizeof track_path, "%s", ns->track.path);
+            bool had_track = ns->track.valid && track_path[0];
             td_nonstop_free(ns);
             free(app->nonstop);
             app->nonstop = calloc(1, sizeof(td_nonstop));
-            td_track copy = t;
-            td_nonstop_start(app->nonstop, &copy);
+            td_track t;
+            char terr[256];
+            bool ok = had_track && td_track_load(&t, track_path, terr, sizeof terr);
+            td_nonstop_start(app->nonstop, ok ? &t : NULL);
         } else if (IsKeyPressed(KEY_ESCAPE)) {
             app->state = TD_APP_NONSTOP;
         }
