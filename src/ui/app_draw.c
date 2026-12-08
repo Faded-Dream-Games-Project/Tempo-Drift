@@ -465,7 +465,7 @@ static void draw_nonstop_hud(td_app *app, td_nonstop *ns, int w, int h) {
         Rectangle b1 = {r.x + 26, r.y + r.height - 60, 200, 40};
         Rectangle b2 = {r.x + 254, r.y + r.height - 60, 200, 40};
         if (td_button(b1, "RETRY (R)", true, NULL)) {
-            // app update handles R
+            app->nonstop_retry = true; // handled by update_nonstop_run
         }
         if (td_button(b2, "MENU (ESC)", false, NULL)) {
             app->state = TD_APP_NONSTOP;

@@ -56,6 +56,7 @@ typedef struct td_app {
 
     // non-stop music chooser
     char nonstop_music_err[256];
+    bool nonstop_retry; // set by the death-screen button, handled in update
 
     // modal file browser
     struct td_browser *browser;

@@ -292,7 +292,9 @@ static void update_nonstop_run(td_app *app, double dt) {
     if (ns->state == TD_NS_DEAD) {
         bool improved = td_settings_record_nonstop(&app->settings, ns->score);
         if (improved) td_settings_save(&app->settings);
-        if (IsKeyPressed(KEY_R)) {
+        bool retry = IsKeyPressed(KEY_R) || app->nonstop_retry;
+        app->nonstop_retry = false;
+        if (retry) {
             // reload the track from disk: td_nonstop_free unloads the stream
             char track_path[1024];
             snprintf(track_path, sizeof track_path, "%s", ns->track.path);
