@@ -28,7 +28,7 @@ static void browser_reload(td_browser *b) {
         if (b->n >= TD_BROWSER_MAX_ENTRIES) break;
         const char *name = e->d_name;
         if (name[0] == '.') continue; // hidden entries, "." and ".."
-        char full[1024];
+        char full[2048];
         snprintf(full, sizeof full, "%s/%s", b->cwd, name);
         struct stat st;
         if (stat(full, &st) != 0) continue;
@@ -176,10 +176,12 @@ bool td_browser_ui(td_browser *b, int screen_w, int screen_h) {
         int pick = accept ? b->sel : clicked;
         if (pick >= 0 && pick < b->n) {
             if (b->is_dir[pick]) {
-                snprintf(b->cwd, sizeof b->cwd, "%s", b->paths[pick]);
+                size_t pl = strlen(b->paths[pick]) + 1;
+                memmove(b->cwd, b->paths[pick], pl > sizeof b->cwd ? sizeof b->cwd : pl);
                 browser_reload(b);
             } else if (accept || double_click) {
-                snprintf(b->result, sizeof b->result, "%s", b->paths[pick]);
+                size_t rl = strlen(b->paths[pick]) + 1;
+                memmove(b->result, b->paths[pick], rl > sizeof b->result ? sizeof b->result : rl);
                 b->loaded = false;
                 return true;
             }

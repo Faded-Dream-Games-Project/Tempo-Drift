@@ -77,7 +77,7 @@ typedef struct td_editor {
     bool wave_snap;   // snap object placement to beats
 
     // misc UI
-    char status[256];
+    char status[384];
     float status_time;
     bool quit;
     td_editor_request request;
