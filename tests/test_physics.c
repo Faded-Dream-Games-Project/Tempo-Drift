@@ -225,10 +225,11 @@ static int coyote_time(void) {
     // teleport on top of the block
     td_world_start_at(w, 11, 0);
     TD_CHECK_NEAR(w->player.y, -TD_TILE, 1e-4);
-    // walk off the right edge (no jump); stop right after losing ground
+    // walk off the right edge (no jump); stop once fully clear of the block
+    // (the player box stays over the block until x > 12.35 tiles)
     for (int i = 0; i < 240; i++) {
         td_world_step(w, TD_DT, false);
-        if (w->player.x > 12.05f * TD_TILE) break;
+        if (w->player.x > 12.45f * TD_TILE) break;
     }
     TD_CHECK(!w->player.grounded);
     TD_CHECK(w->player.coyote > 0 || w->player.y < 0);

@@ -1,8 +1,11 @@
 // tests/test_levels.c — level parsing, validation, serialization
+// + campaign completability (auto-jump bot with death-lookahead)
+#include "game/world.h"
 #include "levels/level.h"
 #include "core/json.h"
 #include "test_framework.h"
 
+#include <dirent.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -164,6 +167,128 @@ static int end_x_and_save(void) {
     return 0;
 }
 
+// --- campaign completability: auto-jump bot --------------------------------
+//
+// The bot plays the way a cautious human does: whenever it is on the ground
+// and NOT jumping would kill it within the lookahead window, it jumps (and
+// holds through the jump). Every shipped campaign level must be beatable by
+// this bot, which guarantees the levels are physically completable.
+
+#define BOT_PAD_SNAP 8192
+
+typedef struct {
+    td_player player;
+    double time;
+    bool dead;
+    bool finished;
+    td_death_kind dk;
+    int active_checkpoint;
+    float spawn_x, spawn_y;
+    double spawn_time;
+    unsigned char pad_used[BOT_PAD_SNAP];
+} bot_snap;
+
+static void bot_save(const td_world *w, bot_snap *s) {
+    s->player = w->player;
+    s->time = w->time;
+    s->dead = w->dead;
+    s->finished = w->finished;
+    s->dk = w->death_kind;
+    s->active_checkpoint = w->active_checkpoint;
+    s->spawn_x = w->spawn_x;
+    s->spawn_y = w->spawn_y;
+    s->spawn_time = w->spawn_time;
+    memcpy(s->pad_used, w->pad_used, (size_t)w->pad_used_valid);
+}
+
+static void bot_restore(td_world *w, const bot_snap *s) {
+    w->player = s->player;
+    w->time = s->time;
+    w->dead = s->dead;
+    w->finished = s->finished;
+    w->death_kind = s->dk;
+    w->active_checkpoint = s->active_checkpoint;
+    w->spawn_x = s->spawn_x;
+    w->spawn_y = s->spawn_y;
+    w->spawn_time = s->spawn_time;
+    memcpy(w->pad_used, s->pad_used, (size_t)w->pad_used_valid);
+}
+
+
+static bool dies_with(td_world *w, bool jump_now, double seconds) {
+    bot_snap snap;
+    bot_save(w, &snap);
+    bool died = false;
+    if (jump_now) td_world_step(w, TD_DT, true); // take the jump immediately
+    int steps = (int)(seconds / TD_DT);
+    for (int i = 0; i < steps; i++) {
+        if (td_world_step(w, TD_DT, false) & TD_EV_DEATH) {
+            died = true;
+            break;
+        }
+    }
+    bot_restore(w, &snap);
+    return died;
+}
+
+static int bot_beats_level(const td_level *lvl, double *out_time, float *out_x) {
+    td_world w;
+    if (!td_world_init(&w, lvl)) return 0;
+    TD_CHECK_MSG(w.pad_used_valid <= BOT_PAD_SNAP, "level too big for the bot snapshot");
+    double limit = td_world_time_at_x(&w, td_level_end_x(lvl)) + 5.0;
+    bool finished = false;
+    while (w.time < limit) {
+        bool hold = w.player.grounded && dies_with(&w, false, 0.55) &&
+                    !dies_with(&w, true, 0.80);
+        unsigned ev = td_world_step(&w, TD_DT, hold);
+        if (ev & TD_EV_DEATH) {
+            TD_FAIL("bot died at x=%.1f tiles (time %.2fs)",
+                    w.player.x / TD_TILE, w.time);
+        }
+        if (ev & TD_EV_FINISH) {
+            finished = true;
+            break;
+        }
+    }
+    if (out_time) *out_time = w.time;
+    if (out_x) *out_x = w.player.x / TD_TILE;
+    td_world_free(&w);
+    TD_CHECK_MSG(finished, "bot timed out without finishing"); // returns 1 on fail
+    return 0; // the bot finished the level
+}
+
+static int campaign_completable(void) {
+    // run from the repository root (make test)
+    const char *dir = "levels/campaign";
+    DIR *d = opendir(dir);
+    TD_CHECK_MSG(d, "cannot open %s (run tests from the repo root)", dir);
+    if (!d) return 1;
+    struct dirent *e;
+    int checked = 0;
+    while ((e = readdir(d)) != NULL) {
+        size_t len = strlen(e->d_name);
+        if (len < 6 || strcmp(e->d_name + len - 5, ".json") != 0) continue;
+        char path[512];
+        snprintf(path, sizeof path, "%s/%s", dir, e->d_name);
+        char err[256] = {0};
+        td_level *lvl = td_level_load_file(path, err, sizeof err);
+        TD_CHECK_MSG(lvl, "%s failed to load: %s", path, err);
+        if (!lvl) continue;
+        double t = 0;
+        float x = 0;
+        if (bot_beats_level(lvl, &t, &x)) {
+            td_level_free(lvl);
+            return 1;
+        }
+        printf("   bot beat %-28s in %6.2fs (%d tiles)\n", e->d_name, t, (int)x);
+        td_level_free(lvl);
+        checked++;
+    }
+    closedir(d);
+    TD_CHECK_MSG(checked >= 3, "expected at least 3 campaign levels, found %d", checked);
+    return 0;
+}
+
 int suite_levels(void) {
     int fails = 0;
     printf("== suite_levels\n");
@@ -171,6 +296,8 @@ int suite_levels(void) {
     if (validation_rules()) fails++;
     if (rejects_huge()) fails++;
     if (end_x_and_save()) fails++;
+    printf("== suite_campaign (bot completability)\n");
+    if (campaign_completable()) fails++;
     printf("   %s\n", fails ? "SOME CHECKS FAILED" : "all ok");
     return fails;
 }

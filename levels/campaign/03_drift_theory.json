@@ -1,0 +1,519 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Drift Theory",
+    "author": "Tempo Drift",
+    "description": "Fast theory: pads, platforms, 150 BPM.",
+    "difficulty": 3
+  },
+  "music": {
+    "title": "Drift Theory",
+    "artist": "Tempo Drift",
+    "file": "drift_theory.wav",
+    "duration": 105.6,
+    "sha256": "a087c5d8cbf2c4b88f3a914cc1685abb497be03b77bfd7a5efc69dea9b5d6a6f"
+  },
+  "objects": [
+    {
+      "type": "spike",
+      "x": 20.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 24.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 29.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 33.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 38.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 39.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 43.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 44.5,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 49.0,
+      "y": 0,
+      "props": {
+        "w": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 56.5,
+      "y": 0
+    },
+    {
+      "type": "pad",
+      "x": 61.0,
+      "y": 0,
+      "props": {
+        "power": 1.35
+      }
+    },
+    {
+      "type": "block",
+      "x": 64.0,
+      "y": 0,
+      "props": {
+        "w": 5,
+        "h": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 81.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 85.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 90.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 94.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 99.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 100.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 104.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 105.5,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 110.0,
+      "y": 0,
+      "props": {
+        "w": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 117.5,
+      "y": 0
+    },
+    {
+      "type": "pad",
+      "x": 122.0,
+      "y": 0,
+      "props": {
+        "power": 1.35
+      }
+    },
+    {
+      "type": "block",
+      "x": 125.0,
+      "y": 0,
+      "props": {
+        "w": 5,
+        "h": 3
+      }
+    },
+    {
+      "type": "checkpoint",
+      "x": 137.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 142.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 146.5,
+      "y": 0
+    },
+    {
+      "type": "speed",
+      "x": 151.0,
+      "y": 0,
+      "props": {
+        "speed": 1.5
+      }
+    },
+    {
+      "type": "spike",
+      "x": 151.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 157.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 164.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 166.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 172.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 174.25,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 181.0,
+      "y": 0,
+      "props": {
+        "w": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 192.25,
+      "y": 0
+    },
+    {
+      "type": "pad",
+      "x": 199.0,
+      "y": 0,
+      "props": {
+        "power": 1.35
+      }
+    },
+    {
+      "type": "block",
+      "x": 203.5,
+      "y": 0,
+      "props": {
+        "w": 5,
+        "h": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 229.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 235.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 242.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 249.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 256.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 257.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 264.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 265.75,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 272.5,
+      "y": 0,
+      "props": {
+        "w": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 283.75,
+      "y": 0
+    },
+    {
+      "type": "pad",
+      "x": 290.5,
+      "y": 0,
+      "props": {
+        "power": 1.35
+      }
+    },
+    {
+      "type": "block",
+      "x": 295.0,
+      "y": 0,
+      "props": {
+        "w": 5,
+        "h": 3
+      }
+    },
+    {
+      "type": "checkpoint",
+      "x": 299.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 320.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 327.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 334.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 340.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 347.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 349.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 355.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 357.25,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 364.0,
+      "y": 0,
+      "props": {
+        "w": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 375.25,
+      "y": 0
+    },
+    {
+      "type": "pad",
+      "x": 382.0,
+      "y": 0,
+      "props": {
+        "power": 1.35
+      }
+    },
+    {
+      "type": "block",
+      "x": 386.5,
+      "y": 0,
+      "props": {
+        "w": 5,
+        "h": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 412.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 418.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 425.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 432.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 439.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 440.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 447.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 448.75,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 455.5,
+      "y": 0,
+      "props": {
+        "w": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 466.75,
+      "y": 0
+    },
+    {
+      "type": "checkpoint",
+      "x": 468.25,
+      "y": 0
+    },
+    {
+      "type": "pad",
+      "x": 473.5,
+      "y": 0,
+      "props": {
+        "power": 1.35
+      }
+    },
+    {
+      "type": "block",
+      "x": 478.0,
+      "y": 0,
+      "props": {
+        "w": 5,
+        "h": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 503.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 510.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 517.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 523.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 530.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 532.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 538.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 540.25,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 547.0,
+      "y": 0,
+      "props": {
+        "w": 3
+      }
+    },
+    {
+      "type": "spike",
+      "x": 558.25,
+      "y": 0
+    },
+    {
+      "type": "finish",
+      "x": 569.5,
+      "y": 0
+    }
+  ]
+}

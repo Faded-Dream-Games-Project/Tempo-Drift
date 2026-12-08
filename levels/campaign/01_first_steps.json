@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "First Steps",
+    "author": "Tempo Drift",
+    "description": "Learn the beat. Jump the pulses, mind the gaps. 100 BPM warm-up.",
+    "difficulty": 1
+  },
+  "music": {
+    "title": "First Pulse",
+    "artist": "Tempo Drift",
+    "file": "first_pulse.wav",
+    "duration": 105.6,
+    "sha256": "2413831acd1a64c0c20c694ab7cd7ba8b692bcfeb73719b3b1d5836f4a3f41bf"
+  },
+  "objects": [
+    {
+      "type": "spike",
+      "x": 30.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 37.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 38.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 45.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 52.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 60.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 67.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 75.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 76.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 82.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 90.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 97.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 98.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 105.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 112.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 120.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 127.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 135.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 136.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 142.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 150.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 157.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 158.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 165.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 172.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 180.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 187.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 195.0,
+      "y": 0
+    },
+    {
+      "type": "checkpoint",
+      "x": 195.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 196.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 202.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 210.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 217.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 218.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 225.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 232.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 240.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 247.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 255.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 256.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 262.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 270.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 277.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 278.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 285.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 292.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 300.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 307.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 315.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 316.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 322.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 330.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 337.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 338.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 345.0,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 352.5,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "finish",
+      "x": 367.5,
+      "y": 0
+    }
+  ]
+}

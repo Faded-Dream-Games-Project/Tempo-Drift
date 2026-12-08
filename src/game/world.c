@@ -90,13 +90,16 @@ static int obj_cmp(const void *a, const void *b) {
 
 static bool rebuild_indexes(td_world *w) {
     free(w->bucket_start);
+    free(w->bucket_items);
+    w->bucket_items = NULL;
+    w->n_items = 0;
     w->n_buckets = 2;
     for (int i = 0; i < w->n_objs; i++) {
         int last = (int)floorf(w->objs[i].x) + obj_span_tiles(&w->objs[i]);
         if (last + 2 > w->n_buckets) w->n_buckets = last + 2;
     }
     if (w->n_objs == 0) w->n_buckets = 2;
-    w->bucket_start = calloc((size_t)w->n_buckets + 1, sizeof *w->bucket_start);
+    w->bucket_start = calloc((size_t)w->n_buckets + 2, sizeof *w->bucket_start);
     if (!w->bucket_start) return false;
 
     // per-object pad one-shot flags (grow, preserving old state)
@@ -109,23 +112,41 @@ static bool rebuild_indexes(td_world *w) {
         w->pad_used_valid = w->n_objs;
     }
 
-    // counting sort spans into buckets (objects are already x-sorted)
-    int *count = calloc((size_t)w->n_buckets + 1, sizeof *count);
-    if (!count) return false;
+    // counting sort spans into buckets: bucket_items holds object indices,
+    // grouped per tile (an object covering several tiles appears once per
+    // tile; duplicate visits are harmless for the idempotent checks)
+    size_t placements = 0;
     for (int i = 0; i < w->n_objs; i++) {
         int t0 = (int)floorf(w->objs[i].x);
         int t1 = t0 + obj_span_tiles(&w->objs[i]) - 1;
         for (int t = t0; t <= t1; t++) {
             int idx = t < 0 ? 0 : (t > w->n_buckets ? w->n_buckets : t);
-            count[idx]++;
+            w->bucket_start[idx + 1]++; // count into the sentinel slot
+            placements++;
         }
     }
-    int run = 0;
-    for (int t = 0; t <= w->n_buckets; t++) {
-        w->bucket_start[t] = run;
-        run += count[t];
+    for (int t = 0; t < w->n_buckets; t++)
+        w->bucket_start[t + 1] += w->bucket_start[t];
+    int *items = calloc(placements ? placements : 1, sizeof *items);
+    if (!items) return false;
+    int *cursor = calloc((size_t)w->n_buckets + 2, sizeof *cursor);
+    if (!cursor) {
+        free(items);
+        return false;
     }
-    free(count);
+    // cursor[t] = start of tile t's slice; fill placements
+    for (int t = 0; t <= w->n_buckets; t++) cursor[t] = w->bucket_start[t];
+    for (int i = 0; i < w->n_objs; i++) {
+        int t0 = (int)floorf(w->objs[i].x);
+        int t1 = t0 + obj_span_tiles(&w->objs[i]) - 1;
+        for (int t = t0; t <= t1; t++) {
+            int idx = t < 0 ? 0 : (t > w->n_buckets ? w->n_buckets : t);
+            items[cursor[idx]++] = i;
+        }
+    }
+    free(cursor);
+    w->bucket_items = items;
+    w->n_items = (int)placements;
 
     // zones + finish
     free(w->zone_x);
@@ -182,6 +203,8 @@ static unsigned bg_at(const td_world *w, float x_px) {
 }
 
 // Iterates objects near world-x (span buckets tx-1 .. tx+1).
+// bucket_items holds object indices grouped per tile; an object covering
+// several tiles appears once per tile (harmless for idempotent checks).
 #define FOREACH_NEARBY(w, x_px, body)                                            \
     do {                                                                         \
         int tx = (int)floorf((x_px) / TD_TILE);                                  \
@@ -189,7 +212,7 @@ static unsigned bg_at(const td_world *w, float x_px) {
         int t1 = tx + 1 > (w)->n_buckets - 1 ? (w)->n_buckets - 1 : tx + 1;      \
         for (int t = t0; t <= t1; t++) {                                         \
             for (int i = (w)->bucket_start[t]; i < (w)->bucket_start[t + 1]; i++) { \
-                td_obj *o = &(w)->objs[i];                                      \
+                td_obj *o = &(w)->objs[(w)->bucket_items[i]];                   \
                 (void)o;                                                          \
                 body                                                              \
             }                                                                    \
@@ -258,6 +281,7 @@ bool td_world_init(td_world *w, const td_level *lvl) {
 void td_world_free(td_world *w) {
     free(w->objs);
     free(w->bucket_start);
+    free(w->bucket_items);
     free(w->pad_used);
     free(w->zone_x);
     free(w->zone_mult);
@@ -428,6 +452,23 @@ double td_world_time_at_x(const td_world *w, float x_tiles) {
     }
     t += (double)((target - (float)x) / (TD_BASE_SPEED * mult));
     return t;
+}
+
+double td_world_x_at_time(const td_world *w, double t) {
+    if (t <= 0) return 0;
+    double x = 0, tt = 0;
+    float mult = zone_mult_at(w, 0);
+    for (int i = 0; i < w->n_zones && tt < t; i++) {
+        float zx = w->zone_x[i];
+        if (zx <= (float)x) continue;
+        double seg = (double)(((float)zx - (float)x) / (TD_BASE_SPEED * mult));
+        if (tt + seg >= t) break;
+        tt += seg;
+        x = zx;
+        mult = w->zone_mult[i];
+    }
+    x += (t - tt) * (double)(TD_BASE_SPEED * mult);
+    return x;
 }
 
 void td_world_start_at(td_world *w, float x_tiles, float y_tiles) {

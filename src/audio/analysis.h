@@ -13,7 +13,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-typedef struct {
+typedef struct td_analysis {
     // waveform, n_buckets buckets of 10 ms
     float *peak_min, *peak_max; // interleaved per bucket
     int n_buckets;

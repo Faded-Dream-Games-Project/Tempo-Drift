@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Neon Cascade",
+    "author": "Tempo Drift",
+    "description": "The city speeds up halfway. Keep your feet.",
+    "difficulty": 2
+  },
+  "music": {
+    "title": "Neon Cascade",
+    "artist": "Tempo Drift",
+    "file": "neon_cascade.wav",
+    "duration": 119.883,
+    "sha256": "e439dca401244f98f89a8174bdc07114a9770d1ae0d2dc7b054254b402bc83a8"
+  },
+  "objects": [
+    {
+      "type": "spike",
+      "x": 29.297,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 35.156,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 41.016,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 46.875,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 51.875,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 55.664,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 56.664,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 62.988,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 68.848,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 76.172,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 82.031,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 87.891,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 93.75,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 98.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 102.539,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 103.539,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 109.863,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 115.723,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 123.047,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 128.906,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 134.766,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 140.625,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 145.625,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 149.414,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 150.414,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 156.738,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 162.598,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 169.922,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 175.781,
+      "y": 0
+    },
+    {
+      "type": "checkpoint",
+      "x": 175.781,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 181.641,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 187.5,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 192.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 196.289,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 197.289,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 203.613,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 209.473,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 216.797,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 222.656,
+      "y": 0
+    },
+    {
+      "type": "speed",
+      "x": 228.516,
+      "y": 0,
+      "props": {
+        "speed": 1.25
+      }
+    },
+    {
+      "type": "spike",
+      "x": 228.516,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 235.84,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 242.09,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 246.826,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 248.076,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 255.981,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 263.306,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 272.461,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 279.785,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 287.109,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 294.434,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 300.684,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 305.42,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 306.67,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 314.575,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 321.899,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 331.055,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 338.379,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 345.703,
+      "y": 0
+    },
+    {
+      "type": "checkpoint",
+      "x": 345.703,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 353.027,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 359.277,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 364.014,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 365.264,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 373.169,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 380.493,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 389.648,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 396.973,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 404.297,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 411.621,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 417.871,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 422.607,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 423.857,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 431.763,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 439.087,
+      "y": 0,
+      "props": {
+        "w": 2
+      }
+    },
+    {
+      "type": "spike",
+      "x": 448.242,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 455.566,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 462.891,
+      "y": 0
+    },
+    {
+      "type": "block",
+      "x": 470.215,
+      "y": 0,
+      "props": {
+        "w": 3,
+        "h": 1
+      }
+    },
+    {
+      "type": "spike",
+      "x": 476.465,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 481.201,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 482.451,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 490.356,
+      "y": 0
+    },
+    {
+      "type": "finish",
+      "x": 499.512,
+      "y": 0
+    }
+  ]
+}

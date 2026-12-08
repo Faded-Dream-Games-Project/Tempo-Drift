@@ -58,6 +58,9 @@ else
 endif
 
 # --- sources -----------------------------------------------------------------
+# decode-only libraries are vendored; stb_vorbis is NOT compiled separately
+# because raylib already embeds it (linker resolves the symbols), we only
+# use its header declarations.
 GAME_SRC := $(wildcard src/*.c src/*/*.c)
 GAME_OBJ := $(patsubst %.c,build/%.o,$(GAME_SRC))
 DEPS     := $(GAME_OBJ:.o=.d)
@@ -71,7 +74,7 @@ SIM_OBJ := $(patsubst %.c,build/%.o,$(SIM_SRC))
 TEST_SRC := $(wildcard tests/*.c)
 TEST_OBJ := $(TEST_SRC:.c=)
 
-CFLAGS_ALL := $(CSTD) $(WARN) $(OPT) -Isrc -Ivendor/raygui $(RAYLIB_CFLAGS)
+CFLAGS_ALL := $(CSTD) $(WARN) $(OPT) -Isrc -Ivendor/raygui -Ivendor/decoders $(RAYLIB_CFLAGS)
 LDLIBS     := $(RAYLIB_LIBS) -lm
 
 BIN  := build/tempo_drift
@@ -81,23 +84,46 @@ TEST := build/td_tests
 
 all: $(BIN)
 
-$(BIN): $(GAME_OBJ) $(RAYGUI_H)
+$(BIN): $(GAME_OBJ) $(VENDOR_HEADERS)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS_ALL) -o $@ $(GAME_OBJ) $(LDLIBS)
 	@echo "== built $(BIN)"
 
 # --- vendored dependency guard ------------------------------------------------
-# raygui is always vendored (header only); raylib only when not found on system.
-ifeq ($(RAYLIB_PKG_OK)$(RAYLIB_SYSTEM_OK),)
-$(RAYGUI_H) $(RAYLIB_A): vendor
-endif
+# raygui + decode headers are always vendored; raylib only when not on system.
+VENDOR_HEADERS := vendor/raygui/raygui.h vendor/decoders/dr_wav.h \
+                  vendor/decoders/dr_mp3.h vendor/decoders/dr_flac.h \
+                  vendor/decoders/stb_vorbis.c
+$(VENDOR_HEADERS) $(RAYLIB_A): vendor
 vendor:
-	@bash tools/vendor-deps.sh
+	@if [ "$(RAYLIB_PKG_OK)$(RAYLIB_SYSTEM_OK)" = "" ] || [ ! -f vendor/raygui/raygui.h ] || [ ! -f vendor/decoders/stb_vorbis.c ]; then \
+	    if [ "$(RAYLIB_PKG_OK)$(RAYLIB_SYSTEM_OK)" != "" ]; then TD_SKIP_RAYLIB=1 bash tools/vendor-deps.sh; \
+	    else bash tools/vendor-deps.sh; fi; \
+	else echo "-- vendored deps present"; fi
 
 # --- compile rules -------------------------------------------------------------
+# When using a system raylib, check it provides the dr_flac symbols the game
+# needs for FLAC files (the vendored build always does). If not, decode.c
+# compiles its own dr_flac copy.
+ifeq ($(RAYLIB_PKG_OK)$(RAYLIB_SYSTEM_OK),)
+  DECODE_CFLAGS :=
+else
+  RAYLIB_FLAC_OK := $(shell printf 'extern void drflac_close(void*); int main(void){drflac_close(0); return 0;}' \
+      | $(CC) -x c - $(filter-out -lm,$(RAYLIB_LIBS)) -o /dev/null 2>/dev/null && echo 1)
+  ifeq ($(RAYLIB_FLAC_OK),1)
+    DECODE_CFLAGS :=
+  else
+    DECODE_CFLAGS := -DTD_OWN_DRFLAC
+  endif
+endif
+
 build/%.o: %.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS_ALL) -MMD -MP -c $< -o $@
+
+build/src/audio/decode.o: src/audio/decode.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS_ALL) $(DECODE_CFLAGS) -MMD -MP -c $< -o $@
 
 # --- tests (no raylib needed) ---------------------------------------------------
 test: $(TEST)

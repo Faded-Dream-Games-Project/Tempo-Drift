@@ -110,3 +110,25 @@ void td_sha256_hex(const void *data, size_t len, char out[TD_SHA256_HEX]) {
     }
     out[64] = '\0';
 }
+
+// --- streaming variant (single global context, single-threaded use) ---------
+
+static sha256_ctx g_stream_ctx;
+
+void td_sha256_stream_init(void) { sha256_init(&g_stream_ctx); }
+
+bool td_sha256_stream_update(const void *data, size_t len) {
+    sha256_update(&g_stream_ctx, (const uint8_t *)data, len);
+    return true;
+}
+
+void td_sha256_stream_final(char out[TD_SHA256_HEX]) {
+    uint8_t digest[32];
+    sha256_final(&g_stream_ctx, digest);
+    static const char hex[] = "0123456789abcdef";
+    for (int i = 0; i < 32; i++) {
+        out[i * 2]     = hex[digest[i] >> 4];
+        out[i * 2 + 1] = hex[digest[i] & 0xf];
+    }
+    out[64] = '\0';
+}

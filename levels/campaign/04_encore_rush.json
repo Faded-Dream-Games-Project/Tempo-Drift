@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Encore Rush",
+    "author": "Tempo Drift",
+    "description": "First Pulse again - at 1.5x. All beats, all spikes.",
+    "difficulty": 4
+  },
+  "music": {
+    "title": "First Pulse",
+    "artist": "Tempo Drift",
+    "file": "first_pulse.wav",
+    "duration": 105.6,
+    "sha256": "2413831acd1a64c0c20c694ab7cd7ba8b692bcfeb73719b3b1d5836f4a3f41bf"
+  },
+  "objects": [
+    {
+      "type": "speed",
+      "x": 15.0,
+      "y": 0,
+      "props": {
+        "speed": 1.5
+      }
+    },
+    {
+      "type": "spike",
+      "x": 48.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 50.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 59.438,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 60.938,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 70.125,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 71.625,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 80.812,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 82.313,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 91.5,
+      "y": 0,
+      "props": {
+        "w": 4
+      }
+    },
+    {
+      "type": "spike",
+      "x": 109.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 111.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 120.188,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 121.687,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 130.875,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 132.375,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 141.562,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 143.062,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 152.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 153.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 162.937,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 164.437,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 173.625,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 175.125,
+      "y": 0
+    },
+    {
+      "type": "pit",
+      "x": 184.312,
+      "y": 0,
+      "props": {
+        "w": 4
+      }
+    },
+    {
+      "type": "spike",
+      "x": 202.312,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 203.812,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 213.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 214.5,
+      "y": 0
+    },
+    {
+      "type": "checkpoint",
+      "x": 217.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 223.687,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 225.187,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 234.375,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 235.875,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 245.062,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 246.562,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 255.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 257.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 266.437,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 267.937,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 277.125,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 278.625,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 287.812,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 289.312,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 298.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 300.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 309.187,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 310.687,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 319.875,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 321.375,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 330.562,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 332.062,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 341.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 342.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 351.937,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 353.437,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 362.625,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 364.125,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 373.312,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 374.812,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 384.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 385.5,
+      "y": 0
+    },
+    {
+      "type": "checkpoint",
+      "x": 386.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 394.688,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 396.188,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 405.375,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 406.875,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 416.063,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 417.563,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 426.75,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 428.25,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 437.438,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 438.938,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 448.125,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 449.625,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 458.813,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 460.313,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 469.5,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 471.0,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 480.188,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 481.688,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 490.875,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 492.375,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 501.563,
+      "y": 0
+    },
+    {
+      "type": "spike",
+      "x": 503.063,
+      "y": 0
+    },
+    {
+      "type": "finish",
+      "x": 521.25,
+      "y": 0
+    }
+  ]
+}

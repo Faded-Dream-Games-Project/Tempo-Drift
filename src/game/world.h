@@ -33,7 +33,9 @@ typedef enum {
 typedef struct {
     td_obj *objs;          // runtime copy, sorted by x (tiles)
     int n_objs, cap_objs;
-    int *bucket_start;     // per-tile start index into objs (+1 sentinel)
+    int *bucket_start;     // per-tile start index into bucket_items (+ sentinel)
+    int *bucket_items;     // object indices, grouped by covered tile
+    int n_items;
     int n_buckets;
     uint8_t *pad_used;     // per-object: pad already triggered this run
     int pad_used_valid;    // number of valid entries in pad_used
@@ -83,6 +85,9 @@ void td_world_start_at(td_world *w, float x_tiles, float y_tiles);
 // Analytic travel time (seconds) from the start to x (tiles), given the
 // speed zones; used to seek the music to the right spot.
 double td_world_time_at_x(const td_world *w, float x_tiles);
+
+// Inverse of td_world_time_at_x: the position (px) reached at time t.
+double td_world_x_at_time(const td_world *w, double t);
 
 // Appends objects beyond the current end (Non-Stop mode generator).
 // Objects must start after the last existing object's x. Returns false on OOM.
