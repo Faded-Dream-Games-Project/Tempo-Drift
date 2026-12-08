@@ -1,0 +1,16 @@
+# build outputs
+build/
+tempo_drift
+tempo_drift.exe
+*.o
+*.d
+
+# vendored third-party deps (downloaded/built by tools/vendor-deps.sh)
+vendor/
+
+# editor: local user levels (export to levels/community/ to share)
+levels/user/*.json
+
+# os noise
+.DS_Store
+Thumbs.db
